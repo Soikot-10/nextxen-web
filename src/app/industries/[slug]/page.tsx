@@ -7,6 +7,9 @@ import { Words } from '@/components/ScrollReveal'
 import Icon from '@/components/Icon'
 import PageHero from '@/components/PageHero'
 import CtaBlock from '@/components/CtaBlock'
+import { ORG_ID, abs, breadcrumbs, ld, og } from '@/lib/site'
+
+export const dynamicParams = false
 
 export async function generateStaticParams() {
   return industries.map(i => ({ slug: i.slug }))
@@ -16,7 +19,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const ind = getIndustry(slug)
   if (!ind) return {}
-  return { title: { absolute: ind.metaTitle }, description: ind.metaDesc, alternates: { canonical: `/industries/${ind.slug}` } }
+  return {
+    title: { absolute: ind.metaTitle }, description: ind.metaDesc,
+    alternates: { canonical: `/industries/${ind.slug}` },
+    openGraph: og(ind.metaTitle, ind.metaDesc, `/industries/${ind.slug}`),
+  }
 }
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
@@ -29,8 +36,21 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   const related = getRelatedIndustries(ind.relatedSlugs)
   const [lede, ...rest] = ind.intro.split('\n\n')
 
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `Digital marketing for ${ind.name.toLowerCase()} businesses`,
+    serviceType: 'Digital marketing',
+    description: ind.metaDesc,
+    url: abs(`/industries/${ind.slug}`),
+    provider: { '@id': ORG_ID },
+    areaServed: { '@type': 'Country', name: 'New Zealand' },
+    audience: { '@type': 'BusinessAudience', name: ind.name },
+  }
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld([schema, breadcrumbs([{ name: 'Industries', path: '/industries' }, { name: ind.name, path: `/industries/${ind.slug}` }])])} />
       <PageHero
         eyebrow="Industry"
         title={ind.name}

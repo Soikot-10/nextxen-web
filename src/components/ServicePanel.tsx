@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import { services, type Service } from '@/data/services'
+import { serviceSlug } from '@/data/service-pages'
 
 // One glass detail panel for the whole site. Opened by openService(id) from
 // the 3D pearls, the pinned services list or any service chip.
@@ -40,6 +41,11 @@ export default function ServicePanel() {
               <span className="btn-l">Talk to us about {active.title.split(' —')[0]}</span>
               <span className="btn-ic"><Icon name="arrow" size={15} stroke={2} /></span>
             </Link>
+            {serviceSlug(active.id) && (
+              <Link href={`/services/${serviceSlug(active.id)}`} className="link-arrow" onClick={() => setActive(null)}>
+                Full details and FAQs <Icon name="arrow" size={14} />
+              </Link>
+            )}
           </>
         )}
       </div>

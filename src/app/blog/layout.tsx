@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import { DM_Serif_Display } from 'next/font/google'
+import { og } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Journal — Marketing Insights for NZ Businesses',
   description: 'Practical guides on AI, SEO, Google Ads and social media marketing for New Zealand business owners.',
   alternates: { canonical: '/blog' },
-  openGraph: { title: 'Journal — Marketing Insights for NZ Businesses', description: 'Practical guides on AI, SEO, Google Ads and social media marketing for New Zealand business owners.', url: '/blog' },
+  openGraph: og('Journal — Marketing Insights for NZ Businesses', 'Practical guides on AI, SEO, Google Ads and social media marketing for New Zealand business owners.', '/blog'),
 }
 
 // the display serif used in the Journal design

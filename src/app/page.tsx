@@ -14,9 +14,18 @@ import XenSection from '@/components/XenSection'
 import { industries } from '@/data/industries'
 import { blogPosts } from '@/data/blogs'
 import HomeTop from '@/components/home/HomeTop'
+import type { Metadata } from 'next'
+import { SITE, og } from '@/lib/site'
 import { Playfair_Display } from 'next/font/google'
 import './home.css'
 import './home-top.css'
+
+export const metadata: Metadata = {
+  title: { absolute: 'NEXTXEN | Digital Marketing Agency Auckland & New Zealand' },
+  description: SITE.description,
+  alternates: { canonical: '/' },
+  openGraph: og('NEXTXEN | Digital Marketing Agency Auckland & New Zealand', SITE.description, '/'),
+}
 
 // display serif used by the homepage artwork overlays
 const display = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700'], style: ['normal', 'italic'], variable: '--font-hx', display: 'swap' })

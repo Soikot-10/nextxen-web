@@ -161,8 +161,8 @@ function Hero() {
     <section className={`nt-stage nt-hero${on ? ' on' : ''}`} ref={ref} aria-labelledby="nt-h1">
       <Skin name="hero" priority />
       <div className="nt-in">
-        <h1 className="sr-only" id="nt-h1">The marketing engine for real business growth.</h1>
-        <p className="sr-only">AI-powered marketing studio, Auckland. Strategy, creative, media and AI automation — all in one connected system, built to win in New Zealand.</p>
+        <h1 className="sr-only" id="nt-h1">NEXTXEN, digital marketing agency in Auckland, New Zealand: the marketing engine for real business growth.</h1>
+        <p className="sr-only">SEO, Google Maps, Google Ads, Meta ads, websites and AI automation from an Auckland team. Strategy, creative, media and AI automation — all in one connected system, built to win in New Zealand.</p>
 
         {/* the wooden panel's frame and the services card: running light */}
         <svg className="nt-frame" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">

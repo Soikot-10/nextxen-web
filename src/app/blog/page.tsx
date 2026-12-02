@@ -34,6 +34,7 @@ export const CAT_ICON: Record<string, ReactNode> = {
   SEO: <I><path d="M12 3l9 5-9 5-9-5z" /><path d="M3 13l9 5 9-5" /><path d="M3 17l9 5 9-5" opacity=".6" /></I>,
   'Paid Ads': <I><path d="M5 20v-6M10 20v-9M15 20v-5M20 20V6" /></I>,
   Content: <I><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13 7l4 4" /></I>,
+  Strategy: <I><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></I>,
 }
 const catIcon = (c: string) => CAT_ICON[c] ?? <I><circle cx="12" cy="12" r="3" /></I>
 

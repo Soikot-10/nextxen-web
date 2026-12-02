@@ -100,7 +100,7 @@ export default function HeroV5() {
   return (
     <section className="v5-hero" data-hero>
       <div className="wrap v5-hero-top">
-        <h1 className="sr-only">NEXTXEN: AI-powered marketing for New Zealand businesses</h1>
+        <h1 className="sr-only">NEXTXEN, digital marketing agency in Auckland, New Zealand: AI-powered marketing for NZ businesses</h1>
         <p className="eyebrow hero-fade">AI-powered marketing studio · Auckland</p>
         <div className="hero-btns hero-fade" style={{ '--d': '120ms' } as CSSProperties}>
           <Link href="/contact" className="btn" data-magnetic><span className="btn-l">Book a free strategy call</span><span className="btn-ic"><Icon name="arrow" size={15} stroke={2} /></span></Link>
