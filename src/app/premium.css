@@ -121,6 +121,9 @@
 /* ── Journal: typographic glass covers ─────────────────────────── */
 .post { padding: 10px 10px var(--s4); min-height: 0; }
 .post > .post-meta, .post > .post-t, .post > .post-d, .post > .link-arrow { margin-left: 22px; margin-right: 22px; }
+/* cards that wrap their text in .post-body (related posts) */
+.post-body { display: flex; flex-direction: column; padding: 12px 12px 0; }
+.post-body > .post-t { margin-top: var(--s5); }
 .post-cover { position: relative; display: block; aspect-ratio: 16 / 10; margin-bottom: var(--s4); border-radius: 20px; overflow: hidden;
   background:
     radial-gradient(70% 90% at 80% 10%, rgba(95,216,200,.22), transparent 60%),

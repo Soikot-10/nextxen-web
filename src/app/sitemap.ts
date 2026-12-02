@@ -1,20 +1,25 @@
 import type { MetadataRoute } from 'next'
 import { industries } from '@/data/industries'
 import { blogPosts } from '@/data/blogs'
+import { servicePages } from '@/data/service-pages'
+import { SITE, isoDate } from '@/lib/site'
 
-const SITE = 'https://nextxen.co.nz'
+// Bump when page content changes, so search engines see a truthful lastmod
+// instead of "today" on every build (which they learn to ignore).
+const CONTENT_UPDATED = '2026-12-02'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
+  const u = (path: string) => `${SITE.url}${path}`
+  const posts = blogPosts.map(p => ({ ...p, mod: isoDate(p.updatedDate ?? p.publishDate) }))
+  const latestPost = posts.map(p => p.mod).sort().at(-1) ?? CONTENT_UPDATED
   return [
-    { url: SITE, lastModified: now, changeFrequency: 'weekly', priority: 1 },
-    { url: `${SITE}/contact`, lastModified: now, changeFrequency: 'yearly', priority: 0.8 },
-    { url: `${SITE}/industries`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${SITE}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
-    ...industries.map(i => ({ url: `${SITE}/industries/${i.slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 })),
-    ...blogPosts.map(p => {
-      const d = new Date(p.publishDate)
-      return { url: `${SITE}/blog/${p.slug}`, lastModified: isNaN(d.getTime()) ? now : d, changeFrequency: 'yearly' as const, priority: 0.5 }
-    }),
+    { url: u('/'), lastModified: CONTENT_UPDATED, changeFrequency: 'weekly', priority: 1 },
+    { url: u('/services'), lastModified: CONTENT_UPDATED, changeFrequency: 'monthly', priority: 0.9 },
+    ...servicePages.map(p => ({ url: u(`/services/${p.slug}`), lastModified: CONTENT_UPDATED, changeFrequency: 'monthly' as const, priority: 0.9 })),
+    { url: u('/contact'), lastModified: CONTENT_UPDATED, changeFrequency: 'yearly', priority: 0.8 },
+    { url: u('/industries'), lastModified: CONTENT_UPDATED, changeFrequency: 'monthly', priority: 0.7 },
+    ...industries.map(i => ({ url: u(`/industries/${i.slug}`), lastModified: CONTENT_UPDATED, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    { url: u('/blog'), lastModified: latestPost, changeFrequency: 'weekly', priority: 0.7 },
+    ...posts.map(p => ({ url: u(`/blog/${p.slug}`), lastModified: p.mod, changeFrequency: 'yearly' as const, priority: 0.6 })),
   ]
 }

@@ -6,7 +6,7 @@ import Icon from '@/components/Icon'
 import { BrandMark } from '@/components/brand/BrandLogo'
 
 const links = [
-  { href: '/#services', label: 'Services' },
+  { href: '/services', label: 'Services' },
   { href: '/industries', label: 'Industries' },
   { href: '/#work', label: 'Results' },
   { href: '/#pricing', label: 'Pricing' },

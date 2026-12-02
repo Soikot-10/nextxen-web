@@ -1,3 +1,5 @@
+import { ld } from '@/lib/site'
+
 export const faqs = [
   { q: 'How quickly will I see results?', a: 'Google Ads and Facebook Ads typically generate enquiries within 24–48 hours of launch. SEO results build over 3–6 months. AI automation is live within 7–14 days of setup.' },
   { q: 'Do you lock clients into long-term contracts?', a: 'No lock-in contracts. We work month-to-month because we believe our results should do the talking. Most clients stay long-term because they see consistent ROI.' },
@@ -7,16 +9,16 @@ export const faqs = [
   { q: 'Do you provide reports?', a: 'Yes — monthly reports covering all key metrics including leads generated, cost per lead, ROI, SEO rankings, and social media performance. No jargon, just clear results.' },
 ]
 
-export default function FaqSection() {
+export default function FaqSection({ items = faqs }: { items?: { q: string; a: string }[] }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    mainEntity: items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   }
   return (
     <div className="faq">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      {faqs.map((f, i) => (
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLd)} />
+      {items.map((f, i) => (
         <details className="faq-i" key={f.q} name="faq" open={i === 0}>
           <summary>
             <span className="faq-n">{String(i + 1).padStart(2, '0')}</span>

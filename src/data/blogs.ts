@@ -1,3 +1,5 @@
+import { posts2026 } from './blogs-2026'
+
 export interface BlogPost {
   slug: string
   title: string
@@ -8,12 +10,14 @@ export interface BlogPost {
   tags: string[]
   author: { name: string; role: string }
   publishDate: string
+  /** set when an article is meaningfully revised */
+  updatedDate?: string
   readTime: string
   metaTitle: string
   metaDesc: string
 }
 
-export const blogPosts: BlogPost[] = [
+const basePosts: BlogPost[] = [
   {
     slug: 'how-ai-chatbots-are-changing-customer-service',
     title: 'How AI Chatbots Are Changing Customer Service for NZ Small Businesses',
@@ -524,6 +528,9 @@ export const blogPosts: BlogPost[] = [
     `,
   },
 ]
+
+// the newest articles sit right after the featured story on the journal
+export const blogPosts: BlogPost[] = [basePosts[0], ...posts2026, ...basePosts.slice(1)]
 
 export function getBlogPost(slug: string): BlogPost | undefined {
   return blogPosts.find(p => p.slug === slug)

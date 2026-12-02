@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import { DM_Serif_Display } from 'next/font/google'
+import { og } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Contact — Book a Free Strategy Call',
-  description: 'Talk to NEXTXEN, an Auckland-based AI marketing studio. Book a free 30-minute strategy session for your New Zealand business.',
+  description: 'Talk to NEXTXEN, an Auckland-based digital marketing agency. Book a free 30-minute strategy session for your New Zealand business.',
   alternates: { canonical: '/contact' },
+  openGraph: og('Contact NEXTXEN — Book a Free Strategy Call', 'Talk to NEXTXEN, an Auckland-based digital marketing agency. Book a free 30-minute strategy session for your New Zealand business.', '/contact'),
 }
 
 // the display serif used in the contact page design

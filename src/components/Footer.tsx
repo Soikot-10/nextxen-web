@@ -14,8 +14,16 @@ export default function Footer() {
           <div>
             <h4>Studio</h4>
             <ul>
-              {[['/#services', 'Services'], ['/#work', 'Results'], ['/#pricing', 'Pricing'], ['/#faq', 'FAQ'], ['/blog', 'Journal'], ['/contact', 'Contact']].map(([href, label]) => (
+              {[['/services', 'Services'], ['/industries', 'Industries'], ['/#work', 'Results'], ['/#pricing', 'Pricing'], ['/#faq', 'FAQ'], ['/blog', 'Journal'], ['/contact', 'Contact']].map(([href, label]) => (
                 <li key={href}><Link href={href}>{label}</Link></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4>Services</h4>
+            <ul>
+              {[['seo-auckland', 'SEO'], ['google-business-profile', 'Google Maps'], ['google-ads-management', 'Google Ads'], ['facebook-instagram-ads', 'Meta Ads'], ['website-design-auckland', 'Website Design'], ['ai-chatbots', 'AI Chatbots']].map(([slug, label]) => (
+                <li key={slug}><Link href={`/services/${slug}`}>{label}</Link></li>
               ))}
             </ul>
           </div>

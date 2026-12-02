@@ -49,6 +49,8 @@ ul, ol { list-style: none; }
 input, textarea { font: inherit; color: inherit; }
 ::selection { background: var(--lime); color: var(--ink); }
 :focus-visible { outline: 1.5px solid var(--lime); outline-offset: 4px; border-radius: 6px; }
+.skip-link { position: fixed; left: 16px; top: -60px; z-index: 1000; padding: 10px 16px; border-radius: 8px; background: #040b0b; color: #f3f1ec; font-size: .9rem; transition: top .2s; }
+.skip-link:focus { top: 16px; }
 
 /* ── LAYOUT ─────────────────────────────────────────────────── */
 .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gut); }
@@ -443,6 +445,8 @@ html.js .hero-fade { animation: fadeUp var(--t3) var(--ease) both; animation-del
 .prose ul { display: grid; gap: 12px; margin-bottom: var(--s3); }
 .prose li { position: relative; padding-left: var(--s3); }
 .prose li::before { content: ''; position: absolute; left: 0; top: .8em; width: 6px; height: 1px; background: var(--lime); }
+.prose a { color: var(--tx); text-decoration: underline; text-decoration-color: rgba(246,196,106,.6); text-underline-offset: 3px; }
+.prose a:hover { text-decoration-color: currentColor; }
 .tags { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--line); }
 
 /* ── CONTACT ────────────────────────────────────────────────── */
@@ -497,7 +501,7 @@ html.js .hero-fade { animation: fadeUp var(--t3) var(--ease) both; animation-del
 .foot-big { display: inline-flex; align-items: center; gap: var(--s4); font-family: var(--fs); font-size: clamp(3.6rem, 10vw, 8.5rem); line-height: .95; }
 .foot-big-ic { display: grid; place-items: center; width: clamp(56px, 7vw, 96px); aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--line2); transition: background var(--t1) var(--ease), color var(--t1) var(--ease), border-color var(--t1) var(--ease), transform var(--t2) var(--ease); }
 .foot-big:hover .foot-big-ic { background: var(--lime); color: var(--ink); border-color: var(--lime); transform: rotate(45deg); }
-.fgrid { display: grid; grid-template-columns: 5fr 2fr 2fr 3fr; gap: var(--s5); padding: var(--s7) 0; }
+.fgrid { display: grid; grid-template-columns: 4fr 2fr 2fr 2fr 3fr; gap: var(--s5); padding: var(--s7) 0; }
 .fbrand p { max-width: 340px; margin-top: var(--s3); font-size: .9rem; line-height: 1.7; color: var(--tx2); }
 .foot h4 { margin-bottom: var(--s3); font-size: .72rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--tx3); }
 .foot ul { display: grid; gap: 12px; }
